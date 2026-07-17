@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maximus · Viernes a Sábado</title>
+  <style>
+    :root{
+      --bg:#070707;
+      --surface:#111111;
+      --card:#181818;
+      --line:#2b2b2b;
+      --yellow:#f5c400;
+      --yellow-soft:#ffe36c;
+      --white:#f7f7f7;
+      --text:#d7d7d7;
+      --muted:#9a9a9a;
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 88% 0%, rgba(245,196,0,.12), transparent 24%),
+        var(--bg);
+      color:var(--white);
+      line-height:1.45;
+    }
+
+    .page{
+      width:min(100%,980px);
+      margin:0 auto;
+      padding:16px 14px 80px;
+    }
+
+    .top{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(7,7,7,.92);
+      backdrop-filter:blur(14px);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:12px;
+      margin-bottom:14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:10px;
+    }
+
+    .mark{
+      width:34px;
+      height:34px;
+      border:3px solid var(--yellow);
+      border-radius:50%;
+      flex:0 0 auto;
+    }
+
+    .brand strong{
+      display:block;
+      font-size:16px;
+      letter-spacing:.16em;
+    }
+
+    .brand small{
+      display:block;
+      color:var(--muted);
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .chips{
+      display:flex;
+      gap:8px;
+      overflow-x:auto;
+      scrollbar-width:none;
+      padding-bottom:2px;
+    }
+    .chips::-webkit-scrollbar{display:none}
+
+    .chip{
+      white-space:nowrap;
+      text-decoration:none;
+      border:1px solid var(--line);
+      background:var(--card);
+      color:var(--text);
+      padding:8px 11px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:850;
+    }
+    .chip.primary{
+      background:var(--yellow);
+      color:#111;
+      border-color:var(--yellow);
+    }
+
+    .hero{
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:22px;
+      background:
+        radial-gradient(circle at 85% 14%, rgba(245,196,0,.16), transparent 28%),
+        linear-gradient(135deg,#101010,#161616 60%,#211b05);
+      margin-bottom:16px;
+    }
+
+    .badge{
+      display:inline-block;
+      background:var(--yellow);
+      color:#111;
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:11px;
+      font-weight:950;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+    }
+
+    h1{
+      margin:16px 0 10px;
+      font-size:clamp(34px,11vw,58px);
+      line-height:.94;
+      letter-spacing:-.055em;
+      text-transform:uppercase;
+    }
+
+    h1 span{color:var(--yellow)}
+
+    .lead{
+      margin:0;
+      color:var(--text);
+      font-size:16px;
+    }
+
+    .note{
+      margin-top:14px;
+      padding:14px;
+      border-left:5px solid var(--yellow);
+      background:rgba(255,255,255,.05);
+      border-radius:12px;
+      color:var(--yellow-soft);
+      font-weight:800;
+      font-size:14px;
+    }
+
+    section{
+      margin-top:16px;
+      scroll-margin-top:110px;
+    }
+
+    .kicker{
+      color:var(--yellow);
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      font-weight:950;
+      margin-bottom:6px;
+    }
+
+    .section-title{
+      margin:0 0 10px;
+      font-size:24px;
+      line-height:1;
+      letter-spacing:-.04em;
+      text-transform:uppercase;
+    }
+
+    .section-copy{
+      margin:0 0 12px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+    }
+
+    .card{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:16px;
+    }
+
+    .card h3{
+      margin:0 0 8px;
+      font-size:19px;
+    }
+
+    .mini{
+      padding:13px;
+      border-radius:14px;
+      background:var(--card);
+      border:1px solid var(--line);
+    }
+
+    .mini b{
+      display:block;
+      margin-bottom:4px;
+      font-size:14px;
+    }
+
+    .mini span{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .clock-compare{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+
+    .clock-card{
+      padding:18px;
+      border-radius:20px;
+      background:var(--surface);
+      border:1px solid var(--line);
+    }
+
+    .clock-wrap{
+      display:flex;
+      justify-content:center;
+      margin-bottom:14px;
+    }
+
+    .clock{
+      width:132px;
+      height:132px;
+      border:2px solid var(--yellow);
+      border-radius:50%;
+      position:relative;
+      box-shadow:0 0 0 8px rgba(245,196,0,.04);
+    }
+
+    .clock::before,
+    .clock::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      bottom:50%;
+      transform-origin:bottom center;
+      border-radius:99px;
+    }
+
+    .clock::before{
+      width:3px;
+      height:38px;
+      background:var(--yellow);
+    }
+
+    .clock::after{
+      width:2px;
+      height:48px;
+      background:var(--white);
+    }
+
+    .clock.am::before{transform:translateX(-50%) rotate(210deg)}
+    .clock.am::after{transform:translateX(-50%) rotate(0deg)}
+
+    .clock.pm::before{transform:translateX(-50%) rotate(210deg)}
+    .clock.pm::after{transform:translateX(-50%) rotate(0deg)}
+
+    .clock .center{
+      position:absolute;
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:var(--yellow);
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      z-index:3;
+    }
+
+    .clock .time-label{
+      position:absolute;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      color:var(--yellow);
+      font-weight:950;
+      font-size:16px;
+      letter-spacing:.04em;
+    }
+
+    .clock-card h3{
+      text-align:center;
+      margin:0 0 6px;
+    }
+
+    .clock-card p{
+      text-align:center;
+      color:var(--muted);
+      margin:0;
+      font-size:13px;
+    }
+
+    .window-meter{
+      margin-top:16px;
+      padding:14px;
+      border-radius:16px;
+      background:var(--card);
+      border:1px solid var(--line);
+    }
+
+    .meter-head{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      font-size:12px;
+      margin-bottom:8px;
+    }
+
+    .meter-head b{color:var(--white)}
+    .meter-head span{color:var(--yellow)}
+
+    .meter{
+      height:12px;
+      background:#0c0c0c;
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid #222;
+    }
+
+    .meter > span{
+      display:block;
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(90deg,var(--yellow),rgba(245,196,0,.3));
+    }
+
+    .meter.long > span{width:100%}
+    .meter.short > span{width:50%}
+
+    .sleep-line{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:6px;
+      margin-top:12px;
+    }
+
+    .sleep-line span{
+      padding:8px 6px;
+      border-radius:10px;
+      background:#101010;
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:10px;
+      text-align:center;
+    }
+
+    .sleep-line .active{
+      color:var(--yellow);
+      border-color:rgba(245,196,0,.35);
+      background:rgba(245,196,0,.08);
+    }
+
+    .timeline{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+    }
+
+    .phase{
+      padding:16px;
+      border-radius:18px;
+      background:#111111;
+      border:1px solid var(--line);
+    }
+
+    .phase h4{
+      margin:0 0 8px;
+      color:var(--yellow);
+      font-size:18px;
+      text-transform:uppercase;
+    }
+
+    .phase ul{
+      margin:0;
+      padding-left:18px;
+      color:var(--text);
+      font-size:14px;
+    }
+
+    .phase li{margin:7px 0}
+
+    .phase small{
+      display:block;
+      margin-top:10px;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .callout{
+      padding:14px;
+      border-radius:16px;
+      background:rgba(245,196,0,.10);
+      border:1px solid rgba(245,196,0,.32);
+      color:var(--yellow-soft);
+      font-size:14px;
+      font-weight:800;
+    }
+
+    .danger-list{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:8px;
+    }
+
+    .danger{
+      display:grid;
+      grid-template-columns:18px 1fr;
+      gap:10px;
+      align-items:start;
+      padding:13px;
+      border-radius:14px;
+      background:var(--card);
+      border:1px solid var(--line);
+    }
+
+    .dot{
+      width:11px;
+      height:11px;
+      border-radius:50%;
+      background:var(--yellow);
+      margin-top:5px;
+    }
+
+    .danger b{display:block;font-size:14px}
+    .danger span{color:var(--muted);font-size:13px}
+
+    .footer-note{
+      margin-top:16px;
+      padding:14px;
+      border-radius:16px;
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      color:var(--text);
+      font-size:13px;
+    }
+
+    @media(min-width:760px){
+      .page{padding:24px 22px 80px}
+      .grid.two{grid-template-columns:1fr 1fr}
+      .clock-compare{grid-template-columns:1fr 1fr}
+      .timeline{grid-template-columns:repeat(3,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div class="brand">
+        <span class="mark"></span>
+        <div>
+          <strong>MAXIMUS</strong>
+          <small>Viernes a sábado · recuperación crítica</small>
+        </div>
+      </div>
+      <div class="chips">
+        <a class="chip primary" href="#inicio">Inicio</a>
+        <a class="chip" href="#relojes">Relojes</a>
+        <a class="chip" href="#que-hacer">Qué hacer</a>
+        <a class="chip" href="#errores">Errores</a>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <span class="badge">Transición crítica</span>
+        <h1>Viernes <span>→</span> sábado</h1>
+        <p class="lead">
+          El viernes puede ser uno de los días más demandantes de la semana, y el sábado suele ser el día específico de HYROX o la práctica más importante.
+          <strong>La forma en que terminas el viernes cambia cómo llegas al sábado.</strong>
+        </p>
+        <div class="note">
+          No solo importa qué entrenaste. Importa a qué hora terminaste, cuántas horas reales quedan despierto y cuánto tiempo tienes para cenar, hidratarte y dormir.
+        </div>
+      </section>
+
+      <section id="relojes">
+        <div class="kicker">1 · El tiempo cambia la recuperación</div>
+        <h2 class="section-title">Mismo entrenamiento, distinta ventana</h2>
+        <p class="section-copy">
+          Dos atletas pueden completar el mismo viernes, pero no disponer del mismo tiempo para recuperarse antes del sábado.
+        </p>
+
+        <div class="clock-compare">
+          <div class="clock-card">
+            <div class="clock-wrap">
+              <div class="clock am">
+                <span class="center"></span>
+                <span class="time-label">7:00 AM</span>
+              </div>
+            </div>
+            <h3>Entrenas temprano</h3>
+            <p>La ventana puede acercarse a 24 horas.</p>
+
+            <div class="window-meter">
+              <div class="meter-head">
+                <b>Tiempo disponible</b>
+                <span>≈ 24 h</span>
+              </div>
+              <div class="meter long"><span></span></div>
+              <div class="sleep-line">
+                <span class="active">Comida</span>
+                <span class="active">Hidratación</span>
+                <span class="active">Cena</span>
+                <span class="active">Sueño</span>
+                <span class="active">Desayuno</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="clock-card">
+            <div class="clock-wrap">
+              <div class="clock pm">
+                <span class="center"></span>
+                <span class="time-label">7:00 PM</span>
+              </div>
+            </div>
+            <h3>Entrenas de noche</h3>
+            <p>La ventana puede reducirse a unas 12 horas.</p>
+
+            <div class="window-meter">
+              <div class="meter-head">
+                <b>Tiempo disponible</b>
+                <span>≈ 12 h</span>
+              </div>
+              <div class="meter short"><span></span></div>
+              <div class="sleep-line">
+                <span class="active">Cena</span>
+                <span class="active">Hidratación</span>
+                <span class="active">Sueño</span>
+                <span>Comida extra</span>
+                <span>Margen</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:10px">
+          De esas 12 horas, varias se pasan durmiendo. En la práctica, el tiempo despierto para comer e hidratarse es mucho menor.
+        </div>
+      </section>
+
+      <section>
+        <div class="kicker">2 · Qué se arrastra del viernes</div>
+        <h2 class="section-title">El sábado no empieza en cero</h2>
+        <div class="grid two">
+          <div class="card">
+            <h3>Lo que puede quedar pendiente</h3>
+            <div class="grid">
+              <div class="mini"><b>Fatiga</b><span>Muscular, cardiovascular y mental.</span></div>
+              <div class="mini"><b>Líquidos</b><span>Pérdidas por sudor y ambiente.</span></div>
+              <div class="mini"><b>Carbohidratos</b><span>Menor disponibilidad si no se repone.</span></div>
+              <div class="mini"><b>Sueño</b><span>Menor tiempo para bajar activación y descansar.</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Lo que queremos construir</h3>
+            <div class="grid">
+              <div class="mini"><b>Energía</b><span>No empezar vacío.</span></div>
+              <div class="mini"><b>Hidratación</b><span>No corregir todo por la mañana.</span></div>
+              <div class="mini"><b>Ligereza</b><span>Sin pesadez gastrointestinal.</span></div>
+              <div class="mini"><b>Tolerancia</b><span>Practicar desayuno, bebida o geles.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="que-hacer">
+        <div class="kicker">3 · Qué hacer</div>
+        <h2 class="section-title">Antes, después y sábado</h2>
+
+        <div class="timeline">
+          <div class="phase">
+            <h4>Viernes antes y durante</h4>
+            <ul>
+              <li>Llegar con energía.</li>
+              <li>Hidratarse durante el día.</li>
+              <li>Usar electrolitos o carbohidratos si la sesión lo requiere.</li>
+            </ul>
+            <small>No dejar toda la recuperación para la noche.</small>
+          </div>
+
+          <div class="phase">
+            <h4>Viernes después</h4>
+            <ul>
+              <li>Comenzar a rehidratarse al terminar.</li>
+              <li>Cenar carbohidratos + proteína + líquidos.</li>
+              <li>Evitar irse a dormir sin recuperar nada.</li>
+            </ul>
+            <small>La cena es parte del entrenamiento del sábado.</small>
+          </div>
+
+          <div class="phase">
+            <h4>Sábado</h4>
+            <ul>
+              <li>Evaluar hambre, energía y pesadez.</li>
+              <li>Practicar desayuno o ingesta rápida según tolerancia.</li>
+              <li>Recuperar al terminar si habrá tirada larga el domingo.</li>
+            </ul>
+            <small>El sábado también ayuda a cerrar toda la semana.</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="errores">
+        <div class="kicker">4 · Errores frecuentes</div>
+        <h2 class="section-title">Lo que más suele fallar</h2>
+
+        <div class="danger-list">
+          <div class="danger"><span class="dot"></span><div><b>Salir vacío del viernes</b><span>La recuperación empieza peor.</span></div></div>
+          <div class="danger"><span class="dot"></span><div><b>No rehidratarse al terminar</b><span>La mañana siguiente queda demasiado corta.</span></div></div>
+          <div class="danger"><span class="dot"></span><div><b>Cenar muy poco</b><span>Disminuye la reposición de energía.</span></div></div>
+          <div class="danger"><span class="dot"></span><div><b>Querer corregir todo en el desayuno</b><span>Puede causar pesadez si no se ha practicado.</span></div></div>
+          <div class="danger"><span class="dot"></span><div><b>No considerar el domingo</b><span>La tirada larga también depende del sábado.</span></div></div>
+        </div>
+
+        <div class="footer-note">
+          <strong style="color:var(--yellow)">Idea central:</strong>
+          viernes y sábado no son dos días separados. Son una misma secuencia de entrenamiento, ingesta, sueño, recuperación y práctica.
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
